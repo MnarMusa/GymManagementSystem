@@ -2,7 +2,10 @@
 using Gym.Entities;
 using Gym.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+<<<<<<< HEAD
 using System.Linq.Expressions;
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
 
 namespace Gym.Repositories.Classes
 {
@@ -15,6 +18,7 @@ namespace Gym.Repositories.Classes
             this.dbContext = dbContext;
         }
 
+<<<<<<< HEAD
         public async Task<int> AddAsync(Member entity, CancellationToken ct = default)
         {
             dbContext.Members.Add(entity);
@@ -45,6 +49,8 @@ namespace Gym.Repositories.Classes
             }
         }
 
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
         public async Task<IEnumerable<Member>> GetAllAsyn(CancellationToken ct = default)
         {
            return await dbContext.Members.AsNoTracking().ToListAsync(ct);
@@ -54,6 +60,7 @@ namespace Gym.Repositories.Classes
         {
             return await dbContext.Members.FindAsync(id,ct);
         }
+<<<<<<< HEAD
 
         public async Task<bool> CheckEmailPhoneAsync(Expression<Func<Member, bool>> exp, CancellationToken ct = default)
         {
@@ -76,5 +83,7 @@ namespace Gym.Repositories.Classes
             dbContext.Members.Remove(member);
             return SaveAsync(ct);
         }
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
     }
 }

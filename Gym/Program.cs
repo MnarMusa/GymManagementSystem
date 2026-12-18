@@ -1,5 +1,8 @@
 using Gym.Contexts;
+<<<<<<< HEAD
 using Gym.Profiles;
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
 using Gym.Repositories.Classes;
 using Gym.Repositories.Interfaces;
 using Gym.Serviices.Classes;
@@ -32,10 +35,13 @@ namespace Gym
             // Services
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+<<<<<<< HEAD
             builder.Services.AddAutoMapper(o=>
             {
                 o.AddProfile(new MappingProfile());
             });
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
 
             var app = builder.Build();
             

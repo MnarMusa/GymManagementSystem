@@ -1,14 +1,18 @@
 ﻿using Gym.Serviices.Interfaces;
 using Gym.Repositories.Interfaces;
 using Gym.ViewModels.Member;
+<<<<<<< HEAD
 using AutoMapper;
 using Gym.Entities;
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
 
 namespace Gym.Serviices.Classes
 {
     public class MemberService : IMemberService
     {
         private IMemberRepository memberRepo;
+<<<<<<< HEAD
         private IMapper mapper;
         private IMembershipRepository membershipRepo;
 
@@ -48,6 +52,25 @@ namespace Gym.Serviices.Classes
         {
             var members =await memberRepo.GetAllAsyn(ct);
             var memberVM = mapper.Map<IEnumerable<MemberViewModel>>(members);
+=======
+
+        public MemberService(IMemberRepository memberRepo)
+        {
+            this.memberRepo = memberRepo;
+
+        }
+        public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
+        {
+            var members =await memberRepo.GetAllAsyn(ct);
+            var memberVM = members.Select(m => new MemberViewModel ()
+            {
+                Id = m.Id,
+                Name = m.Name,
+                Email = m.Email,
+                Phone = m.Phone,
+                Gender = m.Gender.ToString()
+            });
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
             return memberVM;
         }
 
@@ -69,6 +92,7 @@ namespace Gym.Serviices.Classes
 
             return memberVM;
         }
+<<<<<<< HEAD
 
         public async Task<UpdateMemberViewModel> GetMemberToUpdateAsync(int id, CancellationToken ct = default)
         {
@@ -95,5 +119,7 @@ namespace Gym.Serviices.Classes
 
 
         }
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
     }
 }

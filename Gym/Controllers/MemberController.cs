@@ -1,5 +1,8 @@
 ﻿using Gym.Serviices.Interfaces;
+<<<<<<< HEAD
 using Gym.ViewModels.Member;
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gym.Controllers
@@ -28,6 +31,7 @@ namespace Gym.Controllers
             }
             return View(result);
         }
+<<<<<<< HEAD
 
         [HttpGet]
         public IActionResult Create()
@@ -111,5 +115,7 @@ namespace Gym.Controllers
         }
 
 
+=======
+>>>>>>> 866bff41fc44effed57fdd221f78ba8184090e87
     }
 }
